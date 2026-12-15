@@ -1,7 +1,5 @@
 # Machine Learning Pipelines & Streamlit Deployment
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://mlproject-iz2vphrxc5bmsvwqgugzvi.streamlit.app)
-
 An end-to-end Machine Learning project covering exploratory data analysis, leakage-free preprocessing, model selection, hyperparameter tuning, and interactive cloud/local deployment via Streamlit.
 
 **Live Demo:** [https://mlproject-iz2vphrxc5bmsvwqgugzvi.streamlit.app](https://mlproject-iz2vphrxc5bmsvwqgugzvi.streamlit.app/)
