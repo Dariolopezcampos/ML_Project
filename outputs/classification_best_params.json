@@ -1,0 +1,17 @@
+{
+  "Logistic Regression": {
+    "C": 100
+  },
+  "k-NN": {
+    "n_neighbors": 51,
+    "weights": "uniform"
+  },
+  "Decision Tree": {
+    "max_depth": 12,
+    "min_samples_leaf": 100
+  },
+  "SVM (RBF)": {
+    "C": 0.1,
+    "gamma": 0.001
+  }
+}

@@ -1,0 +1,1089 @@
+{
+ "task": "regression",
+ "title": "Ames Housing - estimated sale price",
+ "model_name": "SVR (RBF)",
+ "target_name": "SalePrice",
+ "unit": "USD",
+ "labels": null,
+ "threshold": 0.5,
+ "feature_order": [
+  "MSSubClass",
+  "MSZoning",
+  "LotFrontage",
+  "LotArea",
+  "Street",
+  "Alley",
+  "LotShape",
+  "LandContour",
+  "Utilities",
+  "LotConfig",
+  "LandSlope",
+  "Neighborhood",
+  "Condition1",
+  "Condition2",
+  "BldgType",
+  "HouseStyle",
+  "OverallQual",
+  "OverallCond",
+  "YearBuilt",
+  "YearRemodAdd",
+  "RoofStyle",
+  "RoofMatl",
+  "Exterior1st",
+  "Exterior2nd",
+  "MasVnrType",
+  "MasVnrArea",
+  "ExterQual",
+  "ExterCond",
+  "Foundation",
+  "BsmtQual",
+  "BsmtCond",
+  "BsmtExposure",
+  "BsmtFinType1",
+  "BsmtFinSF1",
+  "BsmtFinType2",
+  "BsmtFinSF2",
+  "BsmtUnfSF",
+  "TotalBsmtSF",
+  "Heating",
+  "HeatingQC",
+  "CentralAir",
+  "Electrical",
+  "1stFlrSF",
+  "2ndFlrSF",
+  "LowQualFinSF",
+  "GrLivArea",
+  "BsmtFullBath",
+  "BsmtHalfBath",
+  "FullBath",
+  "HalfBath",
+  "BedroomAbvGr",
+  "KitchenAbvGr",
+  "KitchenQual",
+  "TotRmsAbvGrd",
+  "Functional",
+  "Fireplaces",
+  "FireplaceQu",
+  "GarageType",
+  "GarageYrBlt",
+  "GarageFinish",
+  "GarageCars",
+  "GarageArea",
+  "GarageQual",
+  "GarageCond",
+  "PavedDrive",
+  "WoodDeckSF",
+  "OpenPorchSF",
+  "EnclosedPorch",
+  "3SsnPorch",
+  "ScreenPorch",
+  "PoolArea",
+  "PoolQC",
+  "Fence",
+  "MiscFeature",
+  "MiscVal",
+  "MoSold",
+  "YrSold",
+  "SaleType",
+  "SaleCondition"
+ ],
+ "features": {
+  "MSSubClass": {
+   "type": "categorical",
+   "categories": [
+    "120",
+    "160",
+    "180",
+    "190",
+    "20",
+    "30",
+    "40",
+    "45",
+    "50",
+    "60",
+    "70",
+    "75",
+    "80",
+    "85",
+    "90"
+   ],
+   "default": "20",
+   "n_missing": 0
+  },
+  "MSZoning": {
+   "type": "categorical",
+   "categories": [
+    "C (all)",
+    "FV",
+    "RH",
+    "RL",
+    "RM"
+   ],
+   "default": "RL",
+   "n_missing": 0
+  },
+  "LotFrontage": {
+   "type": "numeric",
+   "min": 21.0,
+   "max": 313.0,
+   "valid_min": 0.0,
+   "valid_max": 386.0,
+   "default": 69.0,
+   "n_missing": 200
+  },
+  "LotArea": {
+   "type": "numeric",
+   "min": 1300.0,
+   "max": 215245.0,
+   "valid_min": 0.0,
+   "valid_max": 268731.25,
+   "default": 9375.0,
+   "n_missing": 0
+  },
+  "Street": {
+   "type": "categorical",
+   "categories": [
+    "Grvl",
+    "Pave"
+   ],
+   "default": "Pave",
+   "n_missing": 0
+  },
+  "Alley": {
+   "type": "categorical",
+   "categories": [
+    "Grvl",
+    "Pave"
+   ],
+   "default": null,
+   "n_missing": 1085
+  },
+  "LotShape": {
+   "type": "categorical",
+   "categories": [
+    "IR1",
+    "IR2",
+    "IR3",
+    "Reg"
+   ],
+   "default": "Reg",
+   "n_missing": 0
+  },
+  "LandContour": {
+   "type": "categorical",
+   "categories": [
+    "Bnk",
+    "HLS",
+    "Low",
+    "Lvl"
+   ],
+   "default": "Lvl",
+   "n_missing": 0
+  },
+  "Utilities": {
+   "type": "categorical",
+   "categories": [
+    "AllPub",
+    "NoSeWa"
+   ],
+   "default": "AllPub",
+   "n_missing": 0
+  },
+  "LotConfig": {
+   "type": "categorical",
+   "categories": [
+    "Corner",
+    "CulDSac",
+    "FR2",
+    "FR3",
+    "Inside"
+   ],
+   "default": "Inside",
+   "n_missing": 0
+  },
+  "LandSlope": {
+   "type": "categorical",
+   "categories": [
+    "Gtl",
+    "Mod",
+    "Sev"
+   ],
+   "default": "Gtl",
+   "n_missing": 0
+  },
+  "Neighborhood": {
+   "type": "categorical",
+   "categories": [
+    "Blmngtn",
+    "Blueste",
+    "BrDale",
+    "BrkSide",
+    "ClearCr",
+    "CollgCr",
+    "Crawfor",
+    "Edwards",
+    "Gilbert",
+    "IDOTRR",
+    "MeadowV",
+    "Mitchel",
+    "NAmes",
+    "NPkVill",
+    "NWAmes",
+    "NoRidge",
+    "NridgHt",
+    "OldTown",
+    "SWISU",
+    "Sawyer",
+    "SawyerW",
+    "Somerst",
+    "StoneBr",
+    "Timber",
+    "Veenker"
+   ],
+   "default": "NAmes",
+   "n_missing": 0
+  },
+  "Condition1": {
+   "type": "categorical",
+   "categories": [
+    "Artery",
+    "Feedr",
+    "Norm",
+    "PosA",
+    "PosN",
+    "RRAe",
+    "RRAn",
+    "RRNe",
+    "RRNn"
+   ],
+   "default": "Norm",
+   "n_missing": 0
+  },
+  "Condition2": {
+   "type": "categorical",
+   "categories": [
+    "Artery",
+    "Feedr",
+    "Norm",
+    "PosN",
+    "RRAn",
+    "RRNn"
+   ],
+   "default": "Norm",
+   "n_missing": 0
+  },
+  "BldgType": {
+   "type": "categorical",
+   "categories": [
+    "1Fam",
+    "2fmCon",
+    "Duplex",
+    "Twnhs",
+    "TwnhsE"
+   ],
+   "default": "1Fam",
+   "n_missing": 0
+  },
+  "HouseStyle": {
+   "type": "categorical",
+   "categories": [
+    "1.5Fin",
+    "1.5Unf",
+    "1Story",
+    "2.5Fin",
+    "2.5Unf",
+    "2Story",
+    "SFoyer",
+    "SLvl"
+   ],
+   "default": "1Story",
+   "n_missing": 0
+  },
+  "OverallQual": {
+   "type": "numeric",
+   "min": 1.0,
+   "max": 10.0,
+   "valid_min": 1.0,
+   "valid_max": 10.0,
+   "default": 6.0,
+   "n_missing": 0
+  },
+  "OverallCond": {
+   "type": "numeric",
+   "min": 1.0,
+   "max": 9.0,
+   "valid_min": 1.0,
+   "valid_max": 9.0,
+   "default": 5.0,
+   "n_missing": 0
+  },
+  "YearBuilt": {
+   "type": "numeric",
+   "min": 1872.0,
+   "max": 2010.0,
+   "valid_min": 1800.0,
+   "valid_max": 2026.0,
+   "default": 1973.0,
+   "n_missing": 0
+  },
+  "YearRemodAdd": {
+   "type": "numeric",
+   "min": 1950.0,
+   "max": 2010.0,
+   "valid_min": 1800.0,
+   "valid_max": 2026.0,
+   "default": 1994.0,
+   "n_missing": 0
+  },
+  "RoofStyle": {
+   "type": "categorical",
+   "categories": [
+    "Flat",
+    "Gable",
+    "Gambrel",
+    "Hip",
+    "Mansard"
+   ],
+   "default": "Gable",
+   "n_missing": 0
+  },
+  "RoofMatl": {
+   "type": "categorical",
+   "categories": [
+    "CompShg",
+    "Membran",
+    "Metal",
+    "Roll",
+    "Tar&Grv",
+    "WdShake",
+    "WdShngl"
+   ],
+   "default": "CompShg",
+   "n_missing": 0
+  },
+  "Exterior1st": {
+   "type": "categorical",
+   "categories": [
+    "AsbShng",
+    "AsphShn",
+    "BrkComm",
+    "BrkFace",
+    "CBlock",
+    "CemntBd",
+    "HdBoard",
+    "ImStucc",
+    "MetalSd",
+    "Plywood",
+    "Stone",
+    "Stucco",
+    "VinylSd",
+    "Wd Sdng",
+    "WdShing"
+   ],
+   "default": "VinylSd",
+   "n_missing": 0
+  },
+  "Exterior2nd": {
+   "type": "categorical",
+   "categories": [
+    "AsbShng",
+    "AsphShn",
+    "Brk Cmn",
+    "BrkFace",
+    "CBlock",
+    "CmentBd",
+    "HdBoard",
+    "ImStucc",
+    "MetalSd",
+    "Plywood",
+    "Stone",
+    "Stucco",
+    "VinylSd",
+    "Wd Sdng",
+    "Wd Shng"
+   ],
+   "default": "VinylSd",
+   "n_missing": 0
+  },
+  "MasVnrType": {
+   "type": "categorical",
+   "categories": [
+    "BrkCmn",
+    "BrkFace",
+    "Stone"
+   ],
+   "default": null,
+   "n_missing": 701
+  },
+  "MasVnrArea": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 1378.0,
+   "valid_min": 0.0,
+   "valid_max": 1722.5,
+   "default": 0.0,
+   "n_missing": 6
+  },
+  "ExterQual": {
+   "type": "categorical",
+   "categories": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "TA"
+   ],
+   "default": "TA",
+   "n_missing": 0
+  },
+  "ExterCond": {
+   "type": "categorical",
+   "categories": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "default": "TA",
+   "n_missing": 0
+  },
+  "Foundation": {
+   "type": "categorical",
+   "categories": [
+    "BrkTil",
+    "CBlock",
+    "PConc",
+    "Slab",
+    "Stone",
+    "Wood"
+   ],
+   "default": "PConc",
+   "n_missing": 0
+  },
+  "BsmtQual": {
+   "type": "categorical",
+   "categories": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "TA"
+   ],
+   "default": "Gd",
+   "n_missing": 30
+  },
+  "BsmtCond": {
+   "type": "categorical",
+   "categories": [
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "default": "TA",
+   "n_missing": 30
+  },
+  "BsmtExposure": {
+   "type": "categorical",
+   "categories": [
+    "Av",
+    "Gd",
+    "Mn",
+    "No"
+   ],
+   "default": "No",
+   "n_missing": 31
+  },
+  "BsmtFinType1": {
+   "type": "categorical",
+   "categories": [
+    "ALQ",
+    "BLQ",
+    "GLQ",
+    "LwQ",
+    "Rec",
+    "Unf"
+   ],
+   "default": "Unf",
+   "n_missing": 30
+  },
+  "BsmtFinSF1": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 2188.0,
+   "valid_min": 0.0,
+   "valid_max": 2735.0,
+   "default": 376.0,
+   "n_missing": 0
+  },
+  "BsmtFinType2": {
+   "type": "categorical",
+   "categories": [
+    "ALQ",
+    "BLQ",
+    "GLQ",
+    "LwQ",
+    "Rec",
+    "Unf"
+   ],
+   "default": "Unf",
+   "n_missing": 30
+  },
+  "BsmtFinSF2": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 1474.0,
+   "valid_min": 0.0,
+   "valid_max": 1842.5,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "BsmtUnfSF": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 2336.0,
+   "valid_min": 0.0,
+   "valid_max": 2920.0,
+   "default": 484.0,
+   "n_missing": 0
+  },
+  "TotalBsmtSF": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 3200.0,
+   "valid_min": 0.0,
+   "valid_max": 4000.0,
+   "default": 992.0,
+   "n_missing": 0
+  },
+  "Heating": {
+   "type": "categorical",
+   "categories": [
+    "Floor",
+    "GasA",
+    "GasW",
+    "Grav",
+    "OthW",
+    "Wall"
+   ],
+   "default": "GasA",
+   "n_missing": 0
+  },
+  "HeatingQC": {
+   "type": "categorical",
+   "categories": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "default": "Ex",
+   "n_missing": 0
+  },
+  "CentralAir": {
+   "type": "categorical",
+   "categories": [
+    "N",
+    "Y"
+   ],
+   "default": "Y",
+   "n_missing": 0
+  },
+  "Electrical": {
+   "type": "categorical",
+   "categories": [
+    "FuseA",
+    "FuseF",
+    "FuseP",
+    "Mix",
+    "SBrkr"
+   ],
+   "default": "SBrkr",
+   "n_missing": 1
+  },
+  "1stFlrSF": {
+   "type": "numeric",
+   "min": 334.0,
+   "max": 3228.0,
+   "valid_min": 0.0,
+   "valid_max": 3951.5,
+   "default": 1088.0,
+   "n_missing": 0
+  },
+  "2ndFlrSF": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 2065.0,
+   "valid_min": 0.0,
+   "valid_max": 2581.25,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "LowQualFinSF": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 572.0,
+   "valid_min": 0.0,
+   "valid_max": 715.0,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "GrLivArea": {
+   "type": "numeric",
+   "min": 334.0,
+   "max": 4476.0,
+   "valid_min": 0.0,
+   "valid_max": 5511.5,
+   "default": 1466.0,
+   "n_missing": 0
+  },
+  "BsmtFullBath": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 3.0,
+   "valid_min": 0.0,
+   "valid_max": 3.75,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "BsmtHalfBath": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 2.0,
+   "valid_min": 0.0,
+   "valid_max": 2.5,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "FullBath": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 3.0,
+   "valid_min": 0.0,
+   "valid_max": 3.75,
+   "default": 2.0,
+   "n_missing": 0
+  },
+  "HalfBath": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 2.0,
+   "valid_min": 0.0,
+   "valid_max": 2.5,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "BedroomAbvGr": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 8.0,
+   "valid_min": 0.0,
+   "valid_max": 10.0,
+   "default": 3.0,
+   "n_missing": 0
+  },
+  "KitchenAbvGr": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 3.0,
+   "valid_min": 0.0,
+   "valid_max": 3.75,
+   "default": 1.0,
+   "n_missing": 0
+  },
+  "KitchenQual": {
+   "type": "categorical",
+   "categories": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "TA"
+   ],
+   "default": "TA",
+   "n_missing": 0
+  },
+  "TotRmsAbvGrd": {
+   "type": "numeric",
+   "min": 2.0,
+   "max": 14.0,
+   "valid_min": 0.0,
+   "valid_max": 17.0,
+   "default": 6.0,
+   "n_missing": 0
+  },
+  "Functional": {
+   "type": "categorical",
+   "categories": [
+    "Maj1",
+    "Maj2",
+    "Min1",
+    "Min2",
+    "Mod",
+    "Typ"
+   ],
+   "default": "Typ",
+   "n_missing": 0
+  },
+  "Fireplaces": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 3.0,
+   "valid_min": 0.0,
+   "valid_max": 3.75,
+   "default": 1.0,
+   "n_missing": 0
+  },
+  "FireplaceQu": {
+   "type": "categorical",
+   "categories": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "default": null,
+   "n_missing": 553
+  },
+  "GarageType": {
+   "type": "categorical",
+   "categories": [
+    "2Types",
+    "Attchd",
+    "Basment",
+    "BuiltIn",
+    "CarPort",
+    "Detchd"
+   ],
+   "default": "Attchd",
+   "n_missing": 65
+  },
+  "GarageYrBlt": {
+   "type": "numeric",
+   "min": 1900.0,
+   "max": 2010.0,
+   "valid_min": 1872.5,
+   "valid_max": 2037.5,
+   "default": 1980.0,
+   "n_missing": 65
+  },
+  "GarageFinish": {
+   "type": "categorical",
+   "categories": [
+    "Fin",
+    "RFn",
+    "Unf"
+   ],
+   "default": "Unf",
+   "n_missing": 65
+  },
+  "GarageCars": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 4.0,
+   "valid_min": 0.0,
+   "valid_max": 5.0,
+   "default": 2.0,
+   "n_missing": 0
+  },
+  "GarageArea": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 1248.0,
+   "valid_min": 0.0,
+   "valid_max": 1560.0,
+   "default": 478.0,
+   "n_missing": 0
+  },
+  "GarageQual": {
+   "type": "categorical",
+   "categories": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "default": "TA",
+   "n_missing": 65
+  },
+  "GarageCond": {
+   "type": "categorical",
+   "categories": [
+    "Ex",
+    "Fa",
+    "Gd",
+    "Po",
+    "TA"
+   ],
+   "default": "TA",
+   "n_missing": 65
+  },
+  "PavedDrive": {
+   "type": "categorical",
+   "categories": [
+    "N",
+    "P",
+    "Y"
+   ],
+   "default": "Y",
+   "n_missing": 0
+  },
+  "WoodDeckSF": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 857.0,
+   "valid_min": 0.0,
+   "valid_max": 1071.25,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "OpenPorchSF": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 547.0,
+   "valid_min": 0.0,
+   "valid_max": 683.75,
+   "default": 24.0,
+   "n_missing": 0
+  },
+  "EnclosedPorch": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 386.0,
+   "valid_min": 0.0,
+   "valid_max": 482.5,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "3SsnPorch": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 320.0,
+   "valid_min": 0.0,
+   "valid_max": 400.0,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "ScreenPorch": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 480.0,
+   "valid_min": 0.0,
+   "valid_max": 600.0,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "PoolArea": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 738.0,
+   "valid_min": 0.0,
+   "valid_max": 922.5,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "PoolQC": {
+   "type": "categorical",
+   "categories": [
+    "Ex",
+    "Fa",
+    "Gd"
+   ],
+   "default": null,
+   "n_missing": 1161
+  },
+  "Fence": {
+   "type": "categorical",
+   "categories": [
+    "GdPrv",
+    "GdWo",
+    "MnPrv",
+    "MnWw"
+   ],
+   "default": null,
+   "n_missing": 945
+  },
+  "MiscFeature": {
+   "type": "categorical",
+   "categories": [
+    "Othr",
+    "Shed",
+    "TenC"
+   ],
+   "default": null,
+   "n_missing": 1125
+  },
+  "MiscVal": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 3500.0,
+   "valid_min": 0.0,
+   "valid_max": 4375.0,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "MoSold": {
+   "type": "numeric",
+   "min": 1.0,
+   "max": 12.0,
+   "valid_min": 1.0,
+   "valid_max": 12.0,
+   "default": 6.0,
+   "n_missing": 0
+  },
+  "YrSold": {
+   "type": "numeric",
+   "min": 2006.0,
+   "max": 2010.0,
+   "valid_min": 2000.0,
+   "valid_max": 2026.0,
+   "default": 2008.0,
+   "n_missing": 0
+  },
+  "SaleType": {
+   "type": "categorical",
+   "categories": [
+    "COD",
+    "CWD",
+    "Con",
+    "ConLD",
+    "ConLI",
+    "ConLw",
+    "New",
+    "Oth",
+    "WD"
+   ],
+   "default": "WD",
+   "n_missing": 0
+  },
+  "SaleCondition": {
+   "type": "categorical",
+   "categories": [
+    "Abnorml",
+    "AdjLand",
+    "Alloca",
+    "Family",
+    "Normal",
+    "Partial"
+   ],
+   "default": "Normal",
+   "n_missing": 0
+  }
+ },
+ "form_features": [
+  "GrLivArea",
+  "BsmtFinSF1",
+  "OverallCond",
+  "YearBuilt",
+  "OverallQual",
+  "TotalBsmtSF",
+  "BsmtFinType1",
+  "LotArea",
+  "2ndFlrSF",
+  "Neighborhood",
+  "PoolArea",
+  "Condition1"
+ ],
+ "required_features": [
+  "GrLivArea",
+  "BsmtFinSF1",
+  "OverallCond",
+  "YearBuilt",
+  "OverallQual",
+  "TotalBsmtSF",
+  "LotArea",
+  "2ndFlrSF",
+  "Neighborhood",
+  "PoolArea",
+  "Condition1"
+ ],
+ "test_metrics": {
+  "MAE": 13497.4237,
+  "RMSE": 21450.1127,
+  "R2": 0.9158,
+  "MAPE_%": 8.4246,
+  "RMSLE": 0.1217
+ },
+ "importance": {
+  "GrLivArea": 13999.776516814023,
+  "BsmtFinSF1": 4839.293271557743,
+  "OverallCond": 3456.073934398989,
+  "YearBuilt": 3097.710514613117,
+  "OverallQual": 2954.8375676148016,
+  "TotalBsmtSF": 2068.964365594914,
+  "BsmtFinType1": 1923.7429079185883,
+  "LotArea": 1800.2159518195317,
+  "2ndFlrSF": 1534.2650442276577,
+  "Neighborhood": 1405.934268256904,
+  "PoolArea": 729.4604532200843,
+  "Condition1": 700.273145446353,
+  "Exterior1st": 672.7571611939554,
+  "Functional": 562.5284659770914,
+  "GarageYrBlt": 394.5556974007479,
+  "BsmtUnfSF": 388.47232076086436,
+  "BsmtExposure": 345.40262607773695,
+  "ScreenPorch": 289.341684163098,
+  "HalfBath": 284.4947293135523,
+  "Exterior2nd": 279.2281464830583,
+  "BedroomAbvGr": 262.76381050210983,
+  "MasVnrType": 260.13374052821746,
+  "FullBath": 233.12299054769647,
+  "KitchenAbvGr": 220.68314063993202,
+  "LotConfig": 213.7772715694009,
+  "SaleCondition": 213.734365286928,
+  "MSZoning": 206.88826504953394,
+  "MiscVal": 175.52138468800695,
+  "GarageType": 166.21995457589182,
+  "3SsnPorch": 137.2435917235285,
+  "KitchenQual": 131.39320004885084,
+  "RoofMatl": 88.90799286166039,
+  "BsmtCond": 77.6361332692035,
+  "GarageCond": 74.36865920163837,
+  "BldgType": 71.57485507421079,
+  "LotShape": 69.54067557963899,
+  "Fence": 67.77966159801909,
+  "BsmtFinType2": 55.31746765883072,
+  "GarageQual": 52.99058178549567,
+  "Heating": 48.628510898249445,
+  "HeatingQC": 46.71818441695105,
+  "Electrical": 43.762557390841906,
+  "PavedDrive": 42.444946205979065,
+  "FireplaceQu": 31.530566223345524,
+  "BsmtFinSF2": 27.55262285684221,
+  "YearRemodAdd": 23.760043999437766,
+  "Alley": 20.690424415376036,
+  "GarageFinish": 15.990563075331375,
+  "MSSubClass": 14.739753267928972,
+  "LowQualFinSF": 12.150062177316794,
+  "LandContour": 3.857570733643297,
+  "Utilities": 0.0,
+  "MiscFeature": -0.5044108489481005,
+  "Street": -4.116697106359425,
+  "WoodDeckSF": -6.076460305535875,
+  "RoofStyle": -11.769758925794667,
+  "BsmtFullBath": -19.88794629835502,
+  "CentralAir": -22.71457286958248,
+  "ExterQual": -44.489337625126794,
+  "HouseStyle": -44.948428930421144,
+  "ExterCond": -59.65115192961893,
+  "Condition2": -65.72585719601993,
+  "LotFrontage": -75.36479345944936,
+  "MoSold": -77.18321406783143,
+  "LandSlope": -82.4014850804746,
+  "BsmtHalfBath": -108.7524484788606,
+  "Fireplaces": -116.60440759091907,
+  "SaleType": -155.98011946964215,
+  "YrSold": -156.3677057220637,
+  "TotRmsAbvGrd": -180.58313724676663,
+  "MasVnrArea": -201.4558975061951,
+  "PoolQC": -259.4293626477385,
+  "GarageCars": -280.7048541066426,
+  "Foundation": -287.1120024894102,
+  "OpenPorchSF": -291.7755214632638,
+  "1stFlrSF": -361.10178428374127,
+  "BsmtQual": -387.5924685426071,
+  "EnclosedPorch": -429.27219089458487,
+  "GarageArea": -736.0579308883138
+ }
+}

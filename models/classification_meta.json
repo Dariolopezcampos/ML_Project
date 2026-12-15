@@ -1,0 +1,311 @@
+{
+ "task": "classification",
+ "title": "Bank Marketing - will the client subscribe to a term deposit?",
+ "model_name": "Random Forest (bagging)",
+ "target_name": "term_deposit",
+ "unit": null,
+ "labels": [
+  "no",
+  "yes"
+ ],
+ "threshold": 0.5,
+ "feature_order": [
+  "age",
+  "job",
+  "marital",
+  "education",
+  "default",
+  "housing",
+  "loan",
+  "contact",
+  "month",
+  "day_of_week",
+  "campaign",
+  "pdays",
+  "previous",
+  "poutcome",
+  "emp.var.rate",
+  "cons.price.idx",
+  "cons.conf.idx",
+  "euribor3m",
+  "nr.employed"
+ ],
+ "features": {
+  "age": {
+   "type": "numeric",
+   "min": 17.0,
+   "max": 98.0,
+   "valid_min": 16.0,
+   "valid_max": 100.0,
+   "default": 38.0,
+   "n_missing": 0
+  },
+  "job": {
+   "type": "categorical",
+   "categories": [
+    "admin.",
+    "blue-collar",
+    "entrepreneur",
+    "housemaid",
+    "management",
+    "retired",
+    "self-employed",
+    "services",
+    "student",
+    "technician",
+    "unemployed",
+    "unknown"
+   ],
+   "default": "admin.",
+   "n_missing": 0
+  },
+  "marital": {
+   "type": "categorical",
+   "categories": [
+    "divorced",
+    "married",
+    "single",
+    "unknown"
+   ],
+   "default": "married",
+   "n_missing": 0
+  },
+  "education": {
+   "type": "categorical",
+   "categories": [
+    "basic.4y",
+    "basic.6y",
+    "basic.9y",
+    "high.school",
+    "illiterate",
+    "professional.course",
+    "university.degree",
+    "unknown"
+   ],
+   "default": "university.degree",
+   "n_missing": 0
+  },
+  "default": {
+   "type": "categorical",
+   "categories": [
+    "no",
+    "unknown",
+    "yes"
+   ],
+   "default": "no",
+   "n_missing": 0
+  },
+  "housing": {
+   "type": "categorical",
+   "categories": [
+    "no",
+    "unknown",
+    "yes"
+   ],
+   "default": "yes",
+   "n_missing": 0
+  },
+  "loan": {
+   "type": "categorical",
+   "categories": [
+    "no",
+    "unknown",
+    "yes"
+   ],
+   "default": "no",
+   "n_missing": 0
+  },
+  "contact": {
+   "type": "categorical",
+   "categories": [
+    "cellular",
+    "telephone"
+   ],
+   "default": "cellular",
+   "n_missing": 0
+  },
+  "month": {
+   "type": "categorical",
+   "categories": [
+    "apr",
+    "aug",
+    "dec",
+    "jul",
+    "jun",
+    "mar",
+    "may",
+    "nov",
+    "oct",
+    "sep"
+   ],
+   "default": "may",
+   "n_missing": 0
+  },
+  "day_of_week": {
+   "type": "categorical",
+   "categories": [
+    "fri",
+    "mon",
+    "thu",
+    "tue",
+    "wed"
+   ],
+   "default": "thu",
+   "n_missing": 0
+  },
+  "campaign": {
+   "type": "numeric",
+   "min": 1.0,
+   "max": 43.0,
+   "valid_min": 1.0,
+   "valid_max": 60.0,
+   "default": 2.0,
+   "n_missing": 0
+  },
+  "pdays": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 999.0,
+   "valid_min": 0.0,
+   "valid_max": 999.0,
+   "default": 999.0,
+   "n_missing": 0
+  },
+  "previous": {
+   "type": "numeric",
+   "min": 0.0,
+   "max": 7.0,
+   "valid_min": 0.0,
+   "valid_max": 20.0,
+   "default": 0.0,
+   "n_missing": 0
+  },
+  "poutcome": {
+   "type": "categorical",
+   "categories": [
+    "failure",
+    "nonexistent",
+    "success"
+   ],
+   "default": "nonexistent",
+   "n_missing": 0
+  },
+  "emp.var.rate": {
+   "type": "numeric",
+   "min": -3.4,
+   "max": 1.4,
+   "valid_min": -4.6,
+   "valid_max": 2.5999999999999996,
+   "default": 1.1,
+   "n_missing": 0
+  },
+  "cons.price.idx": {
+   "type": "numeric",
+   "min": 92.201,
+   "max": 94.767,
+   "valid_min": 91.55949999999999,
+   "valid_max": 95.4085,
+   "default": 93.749,
+   "n_missing": 0
+  },
+  "cons.conf.idx": {
+   "type": "numeric",
+   "min": -50.8,
+   "max": -26.9,
+   "valid_min": -56.775,
+   "valid_max": -20.924999999999997,
+   "default": -41.8,
+   "n_missing": 0
+  },
+  "euribor3m": {
+   "type": "numeric",
+   "min": 0.634,
+   "max": 5.045,
+   "valid_min": 0.0,
+   "valid_max": 6.14775,
+   "default": 4.857,
+   "n_missing": 0
+  },
+  "nr.employed": {
+   "type": "numeric",
+   "min": 4963.6,
+   "max": 5228.1,
+   "valid_min": 4897.475,
+   "valid_max": 5294.225,
+   "default": 5191.0,
+   "n_missing": 0
+  }
+ },
+ "form_features": [
+  "age",
+  "job",
+  "marital",
+  "education",
+  "default",
+  "housing",
+  "loan",
+  "contact",
+  "month",
+  "day_of_week",
+  "campaign",
+  "pdays",
+  "previous",
+  "poutcome",
+  "emp.var.rate",
+  "cons.price.idx",
+  "cons.conf.idx",
+  "euribor3m",
+  "nr.employed"
+ ],
+ "required_features": [
+  "age",
+  "job",
+  "marital",
+  "education",
+  "default",
+  "housing",
+  "loan",
+  "contact",
+  "month",
+  "day_of_week",
+  "campaign",
+  "pdays",
+  "previous",
+  "poutcome",
+  "emp.var.rate",
+  "cons.price.idx",
+  "cons.conf.idx",
+  "euribor3m",
+  "nr.employed"
+ ],
+ "test_metrics": {
+  "precision": 0.4064,
+  "recall": 0.6034,
+  "f1": 0.4857,
+  "roc_auc": 0.7951,
+  "pr_auc": 0.4701,
+  "accuracy": 0.856,
+  "balanced_accuracy": 0.7458
+ },
+ "importance": {
+  "age": 0.002399448871730725,
+  "job": -0.0017293027368197155,
+  "marital": -6.003952312413907e-05,
+  "education": -0.0008526360005574718,
+  "default": 0.0010513648554659138,
+  "housing": -0.0006526040225452335,
+  "loan": 0.0003733423752544984,
+  "contact": 0.025087705177209468,
+  "month": 0.009439993213837355,
+  "day_of_week": 0.0128641621683246,
+  "campaign": 0.006862046817517137,
+  "pdays": 0.04963176245919567,
+  "previous": -0.000991888990143025,
+  "poutcome": 0.02134526714273715,
+  "emp.var.rate": 0.037460542538447036,
+  "cons.price.idx": 0.00704822166883004,
+  "cons.conf.idx": 0.006103709705003291,
+  "euribor3m": 0.04546961192163656,
+  "nr.employed": 0.09448241884060601
+ }
+}
