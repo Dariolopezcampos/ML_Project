@@ -30,18 +30,3 @@ This repository implements complete supervised learning workflows for two tabula
   * **Single Prediction:** Interactive form with real-time validation and probability/price output.
   * **Batch Prediction (CSV):** Upload CSV files, inspect accepted/warning/rejected row summaries, and download enriched predictions.
 * **Reproducibility:** Serialized model pipelines and metadata stored in `models/`, with pinned dependencies (`scikit-learn==1.6.1`) in `requirements.txt` to ensure identical behavior between training notebooks and deployment.
-
----
-
-## Repository Structure
-
-```text
-├── app.py                  # Main Streamlit web application (GUI)
-├── ml_utils.py             # Input schema validation, range checks, and warning handlers
-├── inference.py            # Shared inference logic for single and batch predictions
-├── requirements.txt        # Pinned Python dependencies for reproducibility
-├── models/                 # Serialized scikit-learn pipelines (.joblib) and metadata
-├── outputs/                # Evaluation metrics and demo batch CSV files
-│   ├── demo_classification_batch.csv
-│   └── demo_regression_batch.csv
-└── notebooks/              # Training, EDA, cross-validation, and tuning notebooks
